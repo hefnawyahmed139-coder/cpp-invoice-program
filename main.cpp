@@ -31,19 +31,14 @@ int main()
         }
         cout << endl;
 
-        cout << left << setw(12) << "item";
-        cout << setw(7) << "Qty";
-        cout << setw(7) << "Price";
-        cout << setw(7) << "Total" << endl;
-
-        cout << "--------------------------------------" << endl;
-
+        cout << left << setw(12) << "item" << setw(8) << "Qty" << setw(12) << "Price" << setw(14) << "Total" << endl;
+        cout << "--------------------------------------------" << endl;
         for (int i = 0; i < x; i++)
         {
-            cout << left << setw(12) << name[i];
-            cout << setw(7) << fixed << setprecision(2) << qty[i];
-            cout << setw(7) << fixed << setprecision(2) << price[i];
-            cout << setw(7) << fixed << setprecision(2) << (qty[i] * price[i]) << endl;
+            cout << left << setw(12) << name[i]
+                 << setw(8) << fixed << setprecision(2) << qty[i]
+                 << setw(12) << price[i]
+                 << setw(14) << qty[i] * price[i] << endl;
         }
 
         cout << "--------------------------------------------------------" << endl;
