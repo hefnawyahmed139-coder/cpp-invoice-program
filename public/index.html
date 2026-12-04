@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Invoice App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="toolbar">
+  <div class="brand"><div class="logo">INV</div><h1 id="appTitle">Invoice App</h1></div>
+  <div>
+    <button id="langBtn">العربية</button>
+    <button id="printBtn" class="primary">Print invoice</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="head">
+    <div>
+      <h2 id="tInvoice">INVOICE</h2>
+      <p><span id="tNo">Invoice No:</span> <input id="invNo" value="INV-0001" class="small"></p>
+      <p><span id="tDate">Date:</span> <input id="invDate" type="date" class="small"></p>
+    </div>
+    <div class="parties">
+      <p><b id="tFrom">From</b><br><input id="fromName" value="Sample Company"></p>
+      <p><b id="tTo">Bill to</b><br><input id="toName" value="Sample Customer"></p>
+    </div>
+  </div>
+
+  <table id="items">
+    <thead>
+      <tr>
+        <th id="hNum">#</th>
+        <th id="hDesc">Description</th>
+        <th id="hQty">Qty</th>
+        <th id="hPrice">Price</th>
+        <th id="hTotal">Total</th>
+        <th class="noprint"></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <button id="addBtn" class="noprint">+ Add item</button>
+
+  <div class="bottom">
+    <div class="noprint settings">
+      <label><span id="tDisc">Discount %</span> <input id="discount" type="number" value="10" min="0" max="100"></label>
+      <label><span id="tTax">Tax %</span> <input id="tax" type="number" value="14" min="0" max="100"></label>
+    </div>
+    <table class="totals">
+      <tr><td id="tSub">Subtotal</td><td id="vSub">0.00</td></tr>
+      <tr><td id="tDiscRow">Discount</td><td id="vDisc">0.00</td></tr>
+      <tr><td id="tTaxRow">Tax</td><td id="vTax">0.00</td></tr>
+      <tr class="grand"><td id="tGrand">Total</td><td id="vTotal">0.00</td></tr>
+    </table>
+  </div>
+  <p class="thanks" id="tThanks">Thank you for your business.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
