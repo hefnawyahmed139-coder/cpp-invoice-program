@@ -1,18 +1,49 @@
-# 𝑨𝒃𝒐 𝒀𝒂𝒛𝒂𝒏 - Invoice Program (C++) | برنامج فاتورة بلغة C++
+# Invoice App (C++)
 
-## العربية
-برنامج بسيط يعمل على الكونسول بلغة C++. بيسألك عن عدد الأصناف، وبعدين اسم وكمية وسعر كل صنف، وبعدها بيطبع جدول فاتورة فيه إجمالي كل صنف والمجموع الكلي. وتقدر تعيد التشغيل من غير ما تقفل البرنامج.
+A small invoice program written in C++ with a simple web interface.
 
-## English
-A simple console program in C++. It asks for the number of items, then the name, quantity and price of each one. It prints an invoice table with the total per item and the grand sum, and lets you run it again without restarting. Columns are wide enough that large prices (like 10000) do not run into each other.
+## What it is
+The C++ program runs a tiny server on your own computer (localhost only).
+You open it in the browser. The C++ code does the math (subtotal, discount, tax, total).
 
-### Build and run
-```bash
-g++ -o invoice main.cpp
-./invoice
-```
+Features:
+- Add and delete items (description, quantity, price)
+- Discount % and tax %
+- Arabic and English invoice (button at the top)
+- Print the invoice (Print button, or save as PDF)
 
-### Screenshot
-![Program output](screenshot.svg)
+## How to compile and run (Linux / macOS / WSL)
+    g++ -o invoice main.cpp
+    ./invoice
+Then open http://localhost:8080 in your browser.
+To use another port: `./invoice 9000`
 
-Made by Abo_nasser1938
+Keep the `public` folder next to the program (it has the page files).
+Uses Linux sockets, so on Windows use WSL.
+
+## Files
+- main.cpp: the C++ server and the invoice math
+- public/: index.html, style.css, app.js (the page)
+
+---
+
+# برنامج الفواتير (C++)
+
+برنامج فواتير صغير مكتوب بلغة C++ مع واجهة بسيطة تفتح في المتصفح.
+
+## ما هو
+برنامج C++ يشغّل سيرفر صغير على جهازك فقط (localhost). تفتح الصفحة في المتصفح، وكود C++ يحسب المجموع والخصم والضريبة والإجمالي.
+
+المميزات:
+- إضافة وحذف بنود (الوصف، الكمية، السعر)
+- نسبة الخصم ونسبة الضريبة
+- فاتورة بالعربية والإنجليزية (زر في الأعلى)
+- طباعة الفاتورة أو حفظها PDF
+
+## طريقة التشغيل (Linux / macOS / WSL)
+    g++ -o invoice main.cpp
+    ./invoice
+ثم افتح http://localhost:8080 في المتصفح.
+لتغيير المنفذ: `./invoice 9000`
+
+اترك مجلد `public` بجانب البرنامج. البرنامج يستخدم sockets الخاصة بلينكس، فعلى ويندوز استخدم WSL.
